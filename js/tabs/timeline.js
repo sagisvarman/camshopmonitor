@@ -1,4 +1,5 @@
 /* Timeline tab. */
+import { EMBED } from '../config.js';
 import { cache } from '../data.js';
 import { reasonText, T } from '../i18n.js';
 import { emptyBox, noData } from '../render.js';
@@ -14,7 +15,7 @@ export function rTimeline() {
   $('#panel').innerHTML = `
     <div class="filters"><select id="tlDay" aria-label="${T.day}">${[...days].reverse().map(k => `<option value="${esc(k)}" ${k === state.tl.day ? 'selected' : ''}>${esc(keyLabel(k))} (${cache.get(k).bikes.length})</option>`).join('')}</select></div>
     <div class="legend"><span><i style="background:var(--wash)"></i>${T.wash}</span><span><i style="background:var(--off)"></i>${T.offTheMats}</span>
-      <span><i style="background:repeating-linear-gradient(90deg,var(--wash) 0 4px,transparent 4px 6px)"></i>${T.tlLegendOpen}</span><span><i style="border:2px solid var(--warn);height:4px"></i>${T.closedCrash}</span></div>
+      <span><i style="background:repeating-linear-gradient(90deg,var(--wash) 0 4px,transparent 4px 6px)"></i>${T.tlLegendOpen}</span>${EMBED ? '' : `<span><i style="border:2px solid var(--warn);height:4px"></i>${T.closedCrash}</span>`}</div>
     <div class="box" id="tlBox"></div>`;
   $('#tlDay').onchange = e => { state.tl.day = e.target.value; fillTimeline(); };
   fillTimeline();
@@ -45,7 +46,7 @@ export function fillTimeline() {
       const left = (s - t0) / span * 100, width = Math.max(0.5, (e - s) / span * 100);
       const open = !v.hasOut;
       const tip = `#${b.trackId} ${b.feed.label}${b.plate ? ', ' + b.plate : ''}: ${fmtHMS(v.inWall)} ${T.to} ${v.hasOut ? fmtHMS(v.outWall) : T.stillPresent}${v.hasOut ? ', ' + fmtDur(v.duration) : ''}, ${v.wash ? T.washLc : T.offLc}${b.reason ? ', ' + T.closedAfter(reasonText(b.reason)) : ''}`;
-      return `<div class="tl-row"><div class="tl-label" title="${esc(tip)}">#${esc(b.trackId)} ${esc(b.feed.name)}</div>
+      return `<div class="tl-row"><div class="tl-label" title="${esc(tip)}">#${esc(b.trackId)}${EMBED ? '' : ' ' + esc(b.feed.name)}</div>
         <div class="tl-track" style="--n:${N}"><div class="tl-bar ${v.wash ? '' : 'off'} ${open ? 'open' : ''} ${b.reason ? 'flag' : ''}" style="left:${left}%;width:${width}%" role="img" tabindex="0" aria-label="${esc(tip)}" title="${esc(tip)}"></div></div></div>`;
     }).join('');
     return `<div class="tl-zone">${z ? esc(T.zoneN(z)) : T.noZoneOff}</div>${rows}`;

@@ -32,3 +32,6 @@ export const FB_VERSION = '10.14.1';
 export const params = new URLSearchParams(location.search);
 export const placeholder = Object.values(FIREBASE_CONFIG).some(v => !v || /YOUR_|PLACEHOLDER|XXXX/i.test(String(v)));
 export const DEMO = placeholder || params.get('demo') === '1';
+/* ?demo=1&embed=1: the sample shop shown inside the /demo page. Customer-facing tabs only, no status line or language switch
+   (the page around it sets the language). */
+export const EMBED = DEMO && params.get('embed') === '1';

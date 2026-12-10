@@ -302,3 +302,9 @@ body.wk-mode #presets,body.wk-mode #customDates{display:none!important}
   .auth-form{width:100%}
   .auth-form h1{font-size:32px}
 }
+
+/* Inside the /demo page (?demo=1&embed=1): a smaller window, without the status line, language switch or source filter */
+.embed .wrap{padding:10px 14px 28px}
+.embed #status,.embed .top .lang,.embed #fSource{display:none}
+.embed .top{padding-top:2px}
+@media (max-width:520px){.embed .brand-lockup + .shop{border-left:0;padding-left:0}}

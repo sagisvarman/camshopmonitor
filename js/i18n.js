@@ -28,7 +28,7 @@ export const I18N = {
     orEmail: 'or use email and password', email: 'Email', password: 'Password', signIn: 'Sign in', signOut: 'Sign out',
     notAllowed: 'Not allowed', deniedPre: 'You are signed in as ',
     deniedPost: ', but this account is not on the access list. Ask the owner to add your email, then sign in again.',
-    demoData: 'Demo data', dateRange: 'Date range', rangePresets: 'Range presets', today: 'Today', last7: 'Last 7 days',
+    demoData: 'Demo data', sampleShop: 'Sample wash shop', dateRange: 'Date range', rangePresets: 'Range presets', today: 'Today', last7: 'Last 7 days',
     last30: 'Last 30 days', custom: 'Custom', fromDate: 'From date', toDate: 'To date', to: 'to', apply: 'Apply',
     refresh: 'Refresh', reports: 'Reports', shop: 'Shop',
 
@@ -198,7 +198,7 @@ export const I18N = {
     orEmail: 'atau pakai email dan kata sandi', email: 'Email', password: 'Kata sandi', signIn: 'Masuk', signOut: 'Keluar',
     notAllowed: 'Tidak diizinkan', deniedPre: 'Anda masuk sebagai ',
     deniedPost: ', tetapi akun ini tidak ada di daftar akses. Minta pemilik menambahkan email Anda, lalu masuk lagi.',
-    demoData: 'Data contoh', dateRange: 'Rentang tanggal', rangePresets: 'Pilihan rentang', today: 'Hari ini', last7: '7 hari',
+    demoData: 'Data contoh', sampleShop: 'Toko cuci contoh', dateRange: 'Rentang tanggal', rangePresets: 'Pilihan rentang', today: 'Hari ini', last7: '7 hari',
     last30: '30 hari', custom: 'Pilih tanggal', fromDate: 'Tanggal mulai', toDate: 'Tanggal akhir', to: 'sampai', apply: 'Terapkan',
     refresh: 'Muat ulang', reports: 'Laporan', shop: 'Toko',
 

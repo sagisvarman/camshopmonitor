@@ -1,6 +1,6 @@
 /* Loading the range and drawing the open tab. */
 import { destroyCharts } from './charts.js';
-import { DEMO, REQUIRE_LOGIN, SHOW_CCTV } from './config.js';
+import { DEMO, EMBED, REQUIRE_LOGIN, SHOW_CCTV } from './config.js';
 import { cache, loadDays } from './data.js';
 import { dataSrc, T } from './i18n.js';
 import { showDenied } from './main.js';
@@ -60,7 +60,8 @@ export function handleLoadError(e) {
 /* ------------------------------------------------------------------ */
 /* Rendering                                                           */
 /* ------------------------------------------------------------------ */
-export const TABS = ['summary', 'visits', 'review', 'timeline', 'hours', 'durations', 'zones', 'feeds', 'now', ...(SHOW_CCTV ? ['cctv'] : []), 'weekly'];
+export const TABS = ['summary', 'visits', 'review', 'timeline', 'hours', 'durations', 'zones', 'feeds', 'now', ...(SHOW_CCTV ? ['cctv'] : []), 'weekly']
+  .filter(t => !EMBED || !['review', 'feeds', 'cctv'].includes(t));   /* staff tabs stay out of the /demo window */
 
 export function buildTabs() {
   $('#tabs').innerHTML = TABS.map(id =>

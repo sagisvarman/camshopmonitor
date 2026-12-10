@@ -44,6 +44,9 @@ export async function loadShops(user) {
   return snap.docs.filter(x => x.data().shop_id).map(shopInfo).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/* The sample shop's name in the /demo window (no shop list, nothing saved). */
+export function nameSample(n) { SHOP_NAME = n; $('#shopName').textContent = n; }
+
 export function useShop(s) {
   SHOP_ID = s.id; SHOP_NAME = s.name; SHOP_TZ = s.tz;
   cache.clear(); store.devices = null;

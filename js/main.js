@@ -1,10 +1,10 @@
 /* Sign-in, boot and the page's event wiring. */
-import { DEMO, REQUIRE_LOGIN } from './config.js';
+import { DEMO, EMBED, REQUIRE_LOGIN } from './config.js';
 import { cache } from './data.js';
 import { AU, auth, initFirebase } from './firebase.js';
 import { applyStaticText, isLang, LANG, T, useLang } from './i18n.js';
 import { buildTabs, handleLoadError, refreshData, renderPanel } from './render.js';
-import { loadShops, SHOP_ID, SHOP_KEY, SHOP_NAME, store, useShop } from './shop.js';
+import { loadShops, nameSample, SHOP_ID, SHOP_KEY, SHOP_NAME, store, useShop } from './shop.js';
 import { setStatus, state } from './state.js';
 import { cctv, cctvTick, stopCctv } from './tabs/cctv.js';
 import { forgetReviewDay, stopReview } from './tabs/review.js';
@@ -13,6 +13,7 @@ import { $, addDays, dateToIso, isoToDate, keysBetween, todayDate } from './util
 export function setLang(l) {
   if (!isLang(l) || l === LANG) return;
   useLang(l);
+  if (EMBED) nameSample(T.sampleShop);
   if (auth) auth.languageCode = l;
   applyStaticText();
   buildTabs();
@@ -55,6 +56,12 @@ export async function boot() {
   buildTabs();
   if (DEMO) {
     $('#demoTag').hidden = false; $('#whoBox').hidden = true;
+    if (EMBED) {
+      document.body.classList.add('embed');
+      nameSample(T.sampleShop);
+      /* the /demo page around this window says which language to use */
+      addEventListener('message', e => { if (e.origin === location.origin && e.data && isLang(e.data.pantauLang)) setLang(e.data.pantauLang); });
+    }
     startApp();
     return;
   }

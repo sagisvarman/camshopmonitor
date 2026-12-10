@@ -1,6 +1,6 @@
 /* Reading Firestore (or demo data) and normalising its documents. */
-import { ALLOWED_SOURCES, DEMO } from './config.js';
-import { demoDay } from './demo.js';
+import { ALLOWED_SOURCES, DEMO, EMBED } from './config.js';
+import { demoDay, showcaseDay } from './demo.js';
 import { db, FS } from './firebase.js';
 import { SHOP_ID, store } from './shop.js';
 import { keyMs, num, sum, wallMs, wallStr } from './util.js';
@@ -12,7 +12,7 @@ export const SESSION_RE = /^(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})(?:_([A-Za-z0-9
 export function parseFeed(source, sessionId) {
   const m = SESSION_RE.exec(sessionId || '');
   const name = m ? (m[2] || 'default') : 'unknown';
-  return { source: source || 'unknown', name, label: `${source || 'unknown'} / ${name}` };
+  return { source: source || 'unknown', name, label: EMBED ? 'CAM 01' : `${source || 'unknown'} / ${name}` };   /* the sample shop has one camera */
 }
 export const hasZone = z => z !== null && z !== undefined && String(z) !== '';
 
@@ -117,7 +117,7 @@ export async function listDevices(shop) {
 }
 
 export async function fetchDay(key, shop, names) {
-  if (DEMO) return demoDay(key);
+  if (DEMO) return EMBED ? showcaseDay(key) : demoDay(key);
   const { collection, getDocs, query, where } = FS;
   const read = (device, sub) => getDocs(query(collection(db, 'track_visits', shop, 'devices', device, 'days', key, sub),
     where('source', 'in', ALLOWED_SOURCES)));
