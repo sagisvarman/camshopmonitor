@@ -1,13 +1,14 @@
 {
   "hosting": {
     "public": "build",
-    "predeploy": "rm -rf build && mkdir build && cp -R css js img landing-hero.jpg build/ && cp landing.html build/index.html && cp index.html build/app.html",
+    "predeploy": "rm -rf build && mkdir build && cp -R css js img landing-hero.jpg build/ && cp landing.html build/index.html && cp index.html build/app.html && cp demo.html build/demo.html",
     "cleanUrls": true,
     "ignore": ["**/.*", "**/.*/**"],
     "headers": [
       { "source": "**/*.@(html|js|css)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
       { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-      { "source": "/app", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+      { "source": "/app", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/demo", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
     ]
   }
 }
